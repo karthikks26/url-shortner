@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/db";
 import Url from "@/lib/models/Url";
 
+// 1. ADD THIS LINE: Tell Next.js not to statically generate this route at build time
+export const dynamic = "force-dynamic";
+
 export async function GET(
   req: Request,
-  // 1. Type params as a Promise
   { params }: { params: Promise<{ shortId: string }> } 
 ) {
   try {
     await connectToDatabase();
 
-    // 2. Await the params before trying to read the shortId
     const { shortId } = await params; 
 
     const url = await Url.findOneAndUpdate(
@@ -18,7 +19,6 @@ export async function GET(
       { $inc: { clicks: 1 } }
     );
 
-    // 3. Redirect to the original URL if found
     if (url && url.originalUrl) {
       return NextResponse.redirect(url.originalUrl);
     } else {
