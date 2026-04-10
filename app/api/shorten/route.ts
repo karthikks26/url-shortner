@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     }
 
     // Generate short ID
-    const shortId = nanoid(6); 
+    const shortId = nanoid(3); 
 
     const newUrl = await Url.create({
       originalUrl,
